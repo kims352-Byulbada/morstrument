@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>morstrument instrument</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7'/%3E%3Cg fill='%23fff'%3E%3Crect x='5' y='7' width='6' height='2' rx='1'/%3E%3Crect x='13' y='7' width='6' height='2' rx='1'/%3E%3Crect x='5' y='11' width='6' height='2' rx='1'/%3E%3Crect x='13' y='11' width='6' height='2' rx='1'/%3E%3Crect x='21' y='11' width='6' height='2' rx='1'/%3E%3Crect x='5' y='15' width='2' height='2' rx='1'/%3E%3Crect x='9' y='15' width='6' height='2' rx='1'/%3E%3Crect x='17' y='15' width='2' height='2' rx='1'/%3E%3Crect x='5' y='19' width='2' height='2' rx='1'/%3E%3Crect x='9' y='19' width='2' height='2' rx='1'/%3E%3Crect x='13' y='19' width='2' height='2' rx='1'/%3E%3Crect x='5' y='23' width='2' height='2' rx='1'/%3E%3C/g%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&family=Noto+Sans+KR:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/instrument.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="bar">
+        <a class="home" href="index.html" aria-label="morstrument home"><span>morstrument</span></a>
+        <p class="hint">Enter to play and stop. Play with A to ; and space</p>
+      </div>
+
+      <section class="keysec" aria-labelledby="keys-title">
+        <div class="sechead">
+          <h2 id="keys-title">Play keys</h2>
+          <p class="cap">
+            Hold a key to play, low to high from A to ;. Space plays the last key you pressed.
+          </p>
+        </div>
+        <div class="keys" id="keys"></div>
+      </section>
+
+      <section class="cc" aria-labelledby="cc-title">
+        <div class="sechead"><h2 id="cc-title">Control center</h2></div>
+        <div class="ccgrid">
+          <div class="tile gauges" aria-label="Score profile">
+            <div class="g">
+              <p class="cap">Note</p>
+              <p class="num" id="g-note">—</p>
+            </div>
+            <div class="g">
+              <p class="cap">Tempo</p>
+              <p class="num" id="g-bpm">104<small> bpm</small></p>
+            </div>
+            <div class="g">
+              <p class="cap">Position</p>
+              <p class="num" id="g-pos">—</p>
+            </div>
+          </div>
+          <div class="tile vol">
+            <p class="cap">Volume</p>
+            <div class="dots" id="vol-dots" role="group" aria-label="Volume level"></div>
+            <div class="volbtns">
+              <button class="round" id="vol-down" aria-label="Volume down">−</button
+              ><button class="round" id="vol-up" aria-label="Volume up">+</button>
+            </div>
+          </div>
+          <div class="tile top">
+            <button class="btn go" id="play-btn" aria-pressed="false">Play</button>
+            <span class="lamp" id="lamp"><i></i>Sound</span>
+            <label class="control"
+              >Tempo <input type="range" id="bpm" min="60" max="180" value="104" /><span
+                id="bpm-value"
+                >104 BPM</span
+              ></label
+            >
+            <label class="control"
+              >Preset
+              <select id="preset">
+                <option value="">Choose a song</option>
+              </select></label
+            >
+            <button class="btn" id="random-btn">Random words</button>
+          </div>
+          <div class="chs" id="channels"></div>
+          <div class="tile ch mel" id="melody-box">
+            <div class="mel-row">
+              <span class="ch-name">CH5</span>
+              <span class="help"
+                >Melody. Type note names with spaces, <b>-</b> to hold, <b>.</b> for a rest, or
+                write lengths like <b>D4(8)</b>.</span
+              >
+              <select id="melody-voice" aria-label="Melody sound"></select>
+              <button class="mute" id="melody-mute" aria-pressed="false">Mute</button>
+            </div>
+            <textarea
+              id="melody-text"
+              spellcheck="false"
+              aria-label="Melody score"
+              placeholder="e.g. C5(8) E5(8) G5(4) A5(8) G5(8) E5(4)"
+            ></textarea>
+            <div class="strip roll" id="melody-strip" aria-hidden="true"></div>
+            <p class="code-text" id="melody-info"></p>
+          </div>
+        </div>
+        <p class="credit">
+          Piano and marimba samples from the FluidR3 GM soundfont via
+          <a href="https://github.com/gleitz/midi-js-soundfonts">midi-js-soundfonts</a>, licensed
+          <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.
+        </p>
+      </section>
+    </div>
+
+    <script src="js/sequencer.js"></script>
+    <script src="js/sound.js"></script>
+  </body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>morstrument</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7'/%3E%3Cg fill='%23fff'%3E%3Crect x='5' y='7' width='6' height='2' rx='1'/%3E%3Crect x='13' y='7' width='6' height='2' rx='1'/%3E%3Crect x='5' y='11' width='6' height='2' rx='1'/%3E%3Crect x='13' y='11' width='6' height='2' rx='1'/%3E%3Crect x='21' y='11' width='6' height='2' rx='1'/%3E%3Crect x='5' y='15' width='2' height='2' rx='1'/%3E%3Crect x='9' y='15' width='6' height='2' rx='1'/%3E%3Crect x='17' y='15' width='2' height='2' rx='1'/%3E%3Crect x='5' y='19' width='2' height='2' rx='1'/%3E%3Crect x='9' y='19' width='2' height='2' rx='1'/%3E%3Crect x='13' y='19' width='2' height='2' rx='1'/%3E%3Crect x='5' y='23' width='2' height='2' rx='1'/%3E%3C/g%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&family=Noto+Sans+KR:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/home.css" />
+  </head>
+  <body>
+    <header>
+      <a class="mark" href="instrument.html" aria-label="morstrument, open the instrument">
+        <h1>morstrument</h1>
+      </a>
+      <div class="notes">
+        <p>A Morse code instrument. Type a word and its dots and dashes become a rhythm.</p>
+        <p>A dot lasts one step and a dash three. Letters rest for three steps, words for seven.</p>
+        <p>Five channels loop at their own lengths, so the patterns drift in and out of phase.</p>
+      </div>
+    </header>
+
+    <main>
+      <div
+        class="board"
+        id="board"
+        role="img"
+        aria-label="A field of dots where slow ripples spread like raindrops on a creek. A cluster of dots follows the pointer, and clicking adds a ripple."
+      >
+        <canvas id="cv"></canvas>
+      </div>
+      <div class="foot">
+        <button class="sound" id="sound" aria-pressed="true"><i></i>Sound on</button>
+      </div>
+    </main>
+
+    <script src="js/home.js"></script>
+  </body>
+</html>
